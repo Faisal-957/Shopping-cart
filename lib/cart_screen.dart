@@ -61,41 +61,42 @@ class CartScreen extends StatelessWidget {
 
                             const SizedBox(width: 15),
 
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
 
-                                children: [
-                                  Text(
-                                    item.name,
+                              children: [
+                                Text(
+                                  item.name,
 
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
                                   ),
+                                ),
 
-                                  const SizedBox(height: 8),
+                                const SizedBox(height: 8),
 
-                                  Text(
-                                    "\$${item.price}",
+                                Text(
+                                  "\$${item.price}",
 
-                                    style: const TextStyle(
-                                      fontSize: 18,
-                                      color: Colors.green,
-                                      fontWeight: FontWeight.bold,
-                                    ),
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    color: Colors.green,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
 
                             IconButton(
                               onPressed: () {
-                                val.removeFromCart(item);
+                                val.deletCart(item);
                               },
 
-                              icon: const Icon(Icons.delete, color: Colors.red),
+                              icon: const Icon(
+                                Icons.delete,
+                                color: Colors.black,
+                              ),
                             ),
                           ],
                         ),
@@ -128,7 +129,7 @@ class CartScreen extends StatelessWidget {
                       ),
 
                       Text(
-                        "\$${val.totalPrice}",
+                        "\$${val.totalPrice()}",
 
                         style: const TextStyle(
                           color: Colors.white,

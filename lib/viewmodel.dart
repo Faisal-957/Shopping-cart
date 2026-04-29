@@ -42,11 +42,11 @@ class CartViewModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  totalPrice() {
-    double total = 0;
+  int totalPrice() {
+    int total = 0;
 
     for (var item in cartItems) {
-      total += double.parse(item.price);
+      total += int.parse(item.price);
     }
 
     return total;
